@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>LOOKBOOK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;0,900;1,700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#f2f1ed; --surface:#ffffff; --text:#141414; --dim:#737373;
+  --border:#d9d9d6; --pink:#d92323; --paper:#f7f6f3;
+  --font-display:"Archivo","Zen Kaku Gothic New",sans-serif;
+  --font-body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{background:var(--bg); color:var(--text); font-family:var(--font-body);}
+button{font-family:inherit; cursor:pointer; min-height:2.25rem;}
+img{display:block;}
+.fd{font-family:var(--font-display);}
+
+/* ---------- cover ---------- */
+.cover-main{max-width:576px; margin:0 auto; padding:12px 12px 32px; min-height:100dvh; display:flex; flex-direction:column;}
+@media(min-width:640px){.cover-main{padding-left:16px; padding-right:16px;}}
+.poster{position:relative; margin-top:12px; flex:1; display:flex; flex-direction:column; overflow:hidden;
+  border:2px solid #141414; background:var(--surface); box-shadow:10px 10px 0 #141414; min-height:calc(100dvh - 6rem);}
+.poster-head{padding:16px 16px 0;}
+@media(min-width:640px){.poster-head{padding:16px 20px 0;}}
+.issue-row{display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+  font-family:var(--font-display); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.22em;}
+.issue-row .sub{text-align:right;}
+.poster h1{font-family:var(--font-display); font-size:12.5vw; font-weight:900; line-height:.92; letter-spacing:-.02em; margin-top:8px;}
+@media(min-width:640px){.poster h1{font-size:72px;}}
+.poster h1 .diamond{display:inline-block; width:.14em; height:.14em; transform:rotate(45deg); background:var(--pink); margin-left:8px; vertical-align:baseline;}
+.tagline{margin-top:12px; max-width:320px; font-size:16px; font-weight:700; line-height:1.625;}
+.cover-img-wrap{position:relative; margin-top:16px; flex:1; min-height:200px;}
+.cover-img-wrap img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; border-top:2px solid #141414;}
+.new-badge{position:absolute; right:12px; top:16px; background:#141414; color:#fff; padding:4px 8px;
+  font-family:var(--font-display); font-size:10px; font-weight:700; letter-spacing:.24em;}
+.cover-caption{position:absolute; bottom:12px; left:16px; background:rgba(255,255,255,.9); padding:4px 8px;
+  font-size:12px; font-weight:700; letter-spacing:.3em;}
+.open-bar{width:100%; border:0; border-top:2px solid #141414; background:#141414; color:#fff; padding:12px 0;
+  font-family:var(--font-display); font-size:18px; font-weight:900; letter-spacing:.24em;}
+.open-bar:active{background:#333;}
+.tap-hint{margin-top:12px; text-align:center; font-family:var(--font-display); font-size:12px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.3em; color:var(--dim);}
+.contents{margin:20px auto 0; width:100%; max-width:340px; border:1px solid #141414; background:var(--surface); padding:16px;}
+.contents h2{font-family:var(--font-display); font-size:12px; font-weight:700; letter-spacing:.3em;}
+.contents ul{list-style:none; margin-top:8px;}
+.contents li{display:flex; justify-content:space-between; gap:8px; font-size:14px; padding-bottom:4px; margin-top:6px; border-bottom:1px dotted var(--border);}
+.contents li:first-child{margin-top:0;}
+.contents li:last-child{border-bottom:0; padding-bottom:0;}
+.contents .pg{color:var(--dim); white-space:nowrap;}
+
+/* ---------- archive ---------- */
+.archive-main{max-width:768px; margin:0 auto; padding:0 12px 48px;}
+@media(min-width:640px){.archive-main{padding-left:16px; padding-right:16px;}}
+.page-header{display:flex; align-items:center; justify-content:space-between; gap:8px; border-bottom:2px solid #141414; padding:12px 0 8px;}
+.pill{border:1px solid var(--border); background:#fff; border-radius:9999px; padding:0 16px; font-size:14px; font-weight:600; color:var(--text);}
+.page-header .ttl{font-family:var(--font-display); font-size:20px; font-weight:900; letter-spacing:.12em;}
+.page-header .spacer{width:84px; visibility:hidden;}
+section.gacha{margin-top:16px; position:relative; overflow:hidden; border:2px solid #141414; background:var(--surface);
+  padding:16px 16px 20px; box-shadow:7px 7px 0 #141414;}
+.gacha-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px;}
+.gacha-head h2{font-family:var(--font-display); font-size:24px; font-weight:900; letter-spacing:.06em;}
+.gacha-side{font-family:var(--font-display); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.24em; color:var(--pink);}
+.gacha-lead{margin-top:4px; font-size:14px; color:var(--dim);}
+.capsule-zone{margin-top:16px; display:flex; flex-direction:column; align-items:center;}
+.gacha-status{margin-top:4px; height:20px; font-size:14px; color:var(--dim); text-align:center;}
+.draw-btn{margin-top:8px; background:#141414; color:#fff; border:0; padding:6px 40px;
+  font-family:var(--font-display); font-size:16px; font-weight:900; letter-spacing:.18em;}
+.draw-btn:disabled{opacity:.4;}
+.draw-btn:active{background:#333;}
+.reveal{margin-top:16px;}
+.reveal .pick-line{position:relative; text-align:center;}
+.reveal .no{font-family:var(--font-display); font-size:24px; font-weight:900; letter-spacing:.2em;}
+.reveal .pick{margin-left:8px; font-size:18px; color:var(--pink);}
+.reveal .prompt-wrap{margin:12px auto 0; max-width:448px; text-align:left;}
+.again-row{margin-top:16px; display:flex; justify-content:center;}
+.again-btn{background:#141414; color:#fff; border:0; padding:0 24px; font-weight:700;}
+.again-btn:active{background:#333;}
+.sparkle{position:absolute; animation:sparkle-float .9s ease-out both; color:var(--pink);}
+@keyframes capsule-shake{0%,100%{transform:rotate(0deg) translateY(0);}20%{transform:rotate(-7deg) translateY(-6px);}40%{transform:rotate(6deg) translateY(2px);}60%{transform:rotate(-5deg) translateY(-4px);}80%{transform:rotate(4deg) translateY(1px);}}
+@keyframes reveal-pop{0%{transform:scale(.86); opacity:0;}60%{transform:scale(1.03); opacity:1;}100%{transform:scale(1); opacity:1;}}
+@keyframes sparkle-float{0%{transform:translateY(6px) scale(.6); opacity:0;}30%{opacity:1;}100%{transform:translateY(-16px) scale(1.15); opacity:0;}}
+@keyframes page-slide-in{from{opacity:0; transform:translateX(18px);}to{opacity:1; transform:none;}}
+.gacha-shaking{animation:capsule-shake .55s ease-in-out infinite;}
+.gacha-reveal{animation:reveal-pop .45s cubic-bezier(.2,1.4,.4,1) both;}
+.page-slide{animation:page-slide-in .28s ease-out both;}
+@media (prefers-reduced-motion: reduce){.gacha-shaking,.gacha-reveal,.sparkle,.page-slide{animation:none;}}
+
+/* prompt block */
+.pb-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.pb-title{font-family:var(--font-display); font-size:12px; font-weight:700; letter-spacing:.24em;}
+.copy-btn{background:#141414; color:#fff; border:0; padding:0 16px; font-size:12px; font-weight:700; letter-spacing:.18em;}
+.copy-btn:active{background:#333;}
+.pb-text{margin-top:8px; white-space:pre-wrap; overflow-wrap:break-word; background:var(--paper); padding:12px; line-height:1.625; font-size:14px;}
+.pb-text.big{font-size:16px;}
+.pb-empty{margin-top:8px; border:1px dashed var(--border); background:var(--paper); padding:12px; font-size:14px; color:var(--dim);}
+.pb-fail{margin-top:4px; font-size:12px; color:#b3546e;}
+
+/* grid */
+.grid-section{margin-top:32px;}
+.grid-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px;}
+.grid-head h2{font-family:var(--font-display); font-size:24px; font-weight:900; letter-spacing:.06em;}
+.grid-count{font-size:14px; color:var(--dim);}
+.grid-lead{margin-top:4px; font-size:14px; color:var(--dim);}
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; list-style:none; margin-top:16px; padding:8px 4px;}
+@media(min-width:640px){.grid{gap:16px;}}
+.card{border:1px solid #141414; background:#fff; padding:4px 4px 8px; box-shadow:4px 4px 0 rgba(20,20,20,.9);}
+.card .thumb-btn{display:block; width:100%; text-align:left; background:none; border:0; padding:0; min-height:0;}
+.card .thumb-btn:active{opacity:.8;}
+.card img{width:100%; aspect-ratio:1/3; object-fit:cover; object-position:top;}
+.card .no{display:block; padding:6px 4px 2px; font-family:var(--font-display); font-size:13px; font-weight:900; letter-spacing:.14em;}
+.card .gp{padding:0 4px;}
+.gp-text{font-size:11px; line-height:1.4; display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden;}
+.gp-empty{font-size:11px; line-height:1.4; color:var(--dim);}
+.gp-copy{margin-top:6px; width:100%; border:1px solid #141414; background:#fff; color:#141414; padding:0 8px;
+  font-size:11px; font-weight:700; letter-spacing:.22em; min-height:1.75rem;}
+.gp-copy:active{background:#141414; color:#fff;}
+.gp-fail{margin-top:4px; font-size:10px; color:#b3546e;}
+
+/* pager */
+.pager{margin-top:16px;}
+.pager-row{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.pager-btn{border:1px solid #141414; background:#fff; color:#141414; padding:0 16px; font-weight:700;}
+.pager-btn.next{background:#141414; color:#fff;}
+.pager-btn:disabled{opacity:.35;}
+.pager-label{font-family:var(--font-display); font-size:14px; font-weight:900; letter-spacing:.18em;}
+.pager-nums{margin-top:8px; display:flex; flex-wrap:nowrap; align-items:stretch; justify-content:center; gap:4px;}
+.pager-nums button{min-width:0; flex:1 1 0; padding:0; font-family:var(--font-display); font-size:13px; font-weight:700; min-height:2rem;
+  border:1px solid #141414; background:#fff; color:#141414;}
+.pager-nums button.cur{background:#141414; color:#fff; border-color:#141414;}
+.pager-range{margin-top:6px; text-align:center; font-size:12px; color:var(--dim);}
+
+footer{margin-top:40px; border-top:1px solid var(--border); padding-top:12px; text-align:center;}
+footer p{font-family:var(--font-display); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.26em; color:var(--dim);}
+
+/* detail dialog */
+.overlay{position:fixed; inset:0; z-index:50; display:flex; align-items:flex-end; justify-content:center; background:rgba(43,52,66,.6);}
+@media(min-width:640px){.overlay{align-items:center;}}
+.dialog{width:100%; max-width:512px; max-height:92dvh; overflow-y:auto; background:var(--surface);
+  border-radius:16px 16px 0 0; padding:16px; padding-bottom:max(16px, env(safe-area-inset-bottom));}
+@media(min-width:640px){.dialog{border-radius:16px;}}
+.dialog-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.dialog-title{font-family:var(--font-display); font-size:20px; font-weight:900; letter-spacing:.16em;}
+.dialog-imgwrap{margin:12px auto 0; max-width:300px;}
+.dialog-imgframe{overflow:hidden; border:2px solid #141414; background:#fff; padding:6px; box-shadow:7px 7px 0 #141414;}
+.dialog-imgframe img{width:100%; object-fit:cover; object-position:top;}
+.dialog-prompt{margin-top:16px;}
+.hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="dialog-root"></div>
+<script>
+const TEXTS = {"cover_title": "LOOKBOOK", "cover_subtitle": "お洋服コレクション", "cover_issue": "VOL.01 — OUTFIT ARCHIVE", "cover_tagline": "お気に入りをひとつずつ。", "cover_caption": "COVER LOOK", "cover_new_badge": "NEW", "cover_open_label": "OPEN", "cover_tap_hint": "tap to open", "contents_heading": "CONTENTS", "contents_gacha_label": "今日のコーデガチャ", "contents_list_template": "全ルック一覧（{count}着）", "contents_prompt_label": "プロンプト集（各ルック内）", "gacha_heading": "TODAY'S GACHA", "gacha_lead": "登録したコーデの中から、今日の1着を引いてみる？", "gacha_side_label": "outfit gacha", "gacha_pick_label": "today's pick!", "gacha_draw_label": "ガチャを引く", "gacha_drawing_label": "引いてるよ…", "gacha_again_label": "もう一度引く", "gacha_shaking_text": "ガシャン…ガシャン…", "gacha_count_template": "全{count}着の中から1着出てくるよ", "gacha_empty_text": "まだコーデが登録されていません", "archive_heading": "ALL LOOKS", "archive_lead": "タップすると大きく見れて、プロンプトもコピーできます。", "archive_count_suffix": "looks", "archive_empty_text": "まだコーデが登録されていません。", "back_to_cover_label": "← 表紙", "pager_prev_label": "← 前へ", "pager_next_label": "次へ →", "pager_page_label": "PAGE", "pager_range_template": "{start}〜{end}着目 / 全{total}着（1ページ{size}着）", "prompt_heading": "PROMPT", "prompt_copy_label": "COPY", "prompt_copied_label": "COPIED ✓", "prompt_empty_text": "プロンプトはまだ書かれていません。", "prompt_copy_failed_text": "コピーできなかった…上の文章を長押しで選んでコピーしてね。", "grid_prompt_empty_text": "プロンプト未登録", "grid_prompt_copy_failed_text": "コピーできなかった…タップして大きい画面で試してね", "detail_look_label": "LOOK", "detail_close_label": "✕ 閉じる", "footer_note": "LOOKBOOK — outfit illustrations & prompts"};
+const LOOKS = [{"img": "assets/look-001.jpg", "prompt": "oversized black sleeveless hoodie, layered white frilled shirt, detachable long striped sleeves, silver cross necklace, multiple chest straps, baggy grey cargo jeans, hanging buckles, chain wallet, oversized headphones, black and white chunky sneakers"}, {"img": "assets/look-002.jpg", "prompt": "oversized pale blue sailor jacket, black contrast piping, detachable grey necktie, white fitted shirt, asymmetric charcoal pleated skirt, layered shorts underneath, double buckle waist straps, silver chain accessories, striped detached sleeves, black platform loafers, miniature schoolbag"}, {"img": "assets/look-003.jpg", "prompt": "brown patchwork crochet beret, oversized moss green duffle cardigan, cream lace high-neck blouse, brown floral tapestry vest, asymmetrical layered corduroy skirt, plaid fabric waist pouch, antique brass key necklace, mismatched knitted wrist warmers, cream slouch socks, distressed brown leather lace-up boots, vintage leather satchel with plush charms"}, {"img": "assets/look-004.jpg", "prompt": "oversized cognac brown leather biker jacket, wide lapels, black ribbed fitted top, grey distressed denim mini skirt, layered charcoal plaid wrap panel, multiple leather waist straps, silver eyelets, chain wallet, black ribbed leg warmers, heavy black combat boots, vintage leather shoulder bag"}, {"img": "assets/look-005.jpg", "prompt": "black fitted wrap cardigan, pale grey satin camisole, asymmetric black lace mini skirt, charcoal pleated underskirt, thin silver chain belt, black sheer tights, grey leg warmers, black ribbon lace-up ballet flats, silver star earrings, black velvet shoulder bag"}, {"img": "assets/look-006.jpg", "prompt": "fitted dusty pink off-shoulder cardigan, double ribbon tie front, lace-trimmed neckline, flared sleeves, white layered camisole, charcoal grey pleated mini skirt, thin black leather belt, ivory leg warmers, black platform sneakers, mini shoulder bag"}, {"img": "assets/look-007.jpg", "prompt": "pale lavender cropped bolero, detached oversized sleeves, white fitted halter top, translucent ruffle neckline, silver star buckles, grey low-rise parachute pants, asymmetrical lace hip panel, dangling chains, decorative ribbon straps, fluffy arm warmers, metallic platform sneakers"}, {"img": "assets/look-008.jpg", "prompt": "oversized pale blue hooded jacket, detachable fluffy collar, white cropped zip-up top, double-layered sleeves, silver zipper details, low-rise baggy grey cargo pants, multiple utility pockets, hanging plush charms, white belt with metal eyelets, oversized headphones, chunky silver sneakers"}, {"img": "assets/look-009.jpg", "prompt": "1.3::headscarf::, 0.8::bonnet::, 0.6::balaclava::, knit, white headwear, face visible, duffel coat, navy coat, toggle buttons, 1.2::hood down::, puffy shorts, bloomers, frilled bloomers, white bloomers, frills, white thighhighs, knee boots, brown boots, fur-trimmed boots, sheepskin boots, a thin white knit head wrap that is part scarf, part bonnet: it hugs the top of her head and ears snugly like a balaclava but leaves her face and neck open, with the ends loosely tied under the chin with small white pom poms, long wavy hair flowing out from underneath"}, {"img": "assets/look-010.jpg", "prompt": "oversized lemon yellow padded hooded bolero, cloud-shaped oversized collar, white ribbed fitted top, detachable balloon sleeves, white layered bubble shorts, translucent ruffle hip panels, yellow utility straps, fluffy wrist cuffs, cream platform sneakers, tiny lemon plush bag"}, {"img": "assets/look-011.jpg", "prompt": "black graphic baby tee, white oversized shirt layered underneath, charcoal cropped zip-up jacket, grey plaid pleated mini skirt, black lace undershorts, multiple thin leather belts, silver cross necklace, black ribbon hair clips, striped knee socks, oversized black leg warmers, platform sneakers, studded shoulder bag"}, {"img": "assets/look-012.jpg", "prompt": "icy blue translucent cropped bolero, exaggerated detached puff sleeves, silver metallic halter top, black asymmetric micro pleated skirt, layered iridescent organza panels, chrome butterfly waist chains, translucent ribbon harness, metallic arm cuffs, silver leg warmers, futuristic platform sneakers"}, {"img": "assets/look-013.jpg", "prompt": "oversized dark brown pinstripe blazer, leopard print lapel panels, cream fitted collared blouse, loose black ribbon tie, black tailored pleated skort, double waist belt, decorative leather thigh straps, layered silver necklaces, brown knee-high boots, structured black handbag"}, {"img": "assets/look-014.jpg", "prompt": "oversized butter yellow monster hoodie, detachable fluffy ear sleeves, white striped inner top, pale grey layered cargo shorts, translucent yellow hip panels, silver heart carabiners, tiny plush monster charms, cream leg warmers, chunky sneakers"}, {"img": "assets/look-015.jpg", "prompt": "hair ribbon, light blue ribbon, snowflake hair ornament, hairpin, capelets, oversized capelet, white capelet, fluffy, fur capelet, capelet covering waist, hooded capelet, animal hood, rabbit ears hood, hood up, neck ribbon, light blue ribbon, bow, pom pom (clothes), light blue shirt, fitted shirt, pearl buttons, thumbhole sleeves, sleeves past wrists, long sleeves, fur-trimmed sleeves, high-waist skirt, light blue skirt, plaid skirt, blue and white, miniskirt, pleated skirt, fur-trimmed skirt, thighhighs, white thighhighs, shiny legwear, fur boots, white boots, fur-trimmed boots, bow on boots, light blue bow"}, {"img": "assets/look-016.jpg", "prompt": "oversized faded black graphic t-shirt, loose dropped shoulders, white lace asymmetric camisole layered underneath, long translucent lace overskirt, black wide-leg cargo trousers, uneven layered hems, silver chain waist belt, hanging plaid fabric panel, black leather crossbody bag, chunky lace-up boots"}, {"img": "assets/look-017.jpg", "prompt": "oversized steel blue cropped technical jacket, sculptural padded collar, asymmetric zipper closure, detachable oversized balloon sleeves, black fitted mock-neck top, silver chest harness, charcoal grey pleated utility skirt, multiple rectangular cargo pockets, long adjustable webbing straps, metallic buckle belt, black platform sneakers"}, {"img": "assets/look-018.jpg", "prompt": "oversized black and grey striped shirt, exaggerated flared sleeves, ivory lace neck ribbon, black fitted corset vest, layered charcoal bubble skirt, detachable lace apron, multiple silver waist chains, decorative garter straps, black slouch socks, chunky platform loafers, miniature chain handbag"}, {"img": "assets/look-019.jpg", "prompt": "burgundy velvet cropped jacket, oversized black ruffled collar, white lace blouse, black corset waistcoat, asymmetrical layered black mini skirt, burgundy plaid side drape, multiple crossed ribbon straps, silver cross chains, lace-up platform boots, small structured handbag"}, {"img": "assets/look-020.jpg", "prompt": "butter yellow oversized knit cardigan, pink contrast cuffs, embroidered gummy bear patches, white lace camisole, pink bubble shorts, layered ruffle hem, translucent heart-shaped belt, pastel striped leg warmers, bear-ear shoulder bag, chunky pastel sneakers"}, {"img": "assets/look-021.jpg", "prompt": "iridescent silver cropped jacket, oversized translucent hood, white asymmetric halter top, pearl shoulder straps, detached sheer balloon sleeves, low-rise white cargo trousers, lace-up side panels, silver chain waist accessories, fluffy white sneakers, miniature wing-shaped shoulder bag"}, {"img": "assets/look-022.jpg", "prompt": "black charcoal plaid cat-ear newsboy cap, tiny black cat plush ornament, pink satin bow, oversized black zip-up hoodie, white ruffled shirt, charcoal grey pinstripe corset, black pleated skort, detachable striped waist sash, silver cat-shaped chains, black slouch socks, chunky platform loafers"}, {"img": "assets/look-023.jpg", "prompt": "mocha brown gingham rabbit beret, ivory plush rabbit applique, tiny pearl buttons, oversized ivory collared shirt, chocolate brown argyle knit vest, black velvet ribbon tie, mocha plaid balloon shorts, layered ivory lace bloomers, brown leather suspender straps, cream slouch socks, dark brown platform loafers"}, {"img": "assets/look-024.jpg", "prompt": "brown corduroy newsboy cap, tiny teddy bear embroidery, oversized cream sailor collar, caramel knit cardigan, wooden toggle buttons, chocolate brown suspender shorts, scalloped ivory bloomers, plaid waist apron, mismatched ribbon details, cream slouch socks, brown leather mary janes, miniature teddy bear backpack"}, {"img": "assets/look-025.jpg", "prompt": "oversized ivory ruffle blouse, detachable grey corset harness, asymmetrical black ribbon neckline, puffed sleeves with lace cuffs, distressed grey denim balloon shorts, layered white lace panels, dangling porcelain doll charms, mismatched lace stockings, black platform mary janes"}, {"img": "assets/look-026.jpg", "prompt": "oversized charcoal plaid shirt jacket, exaggerated long sleeves with adjustable buckle cuffs, fitted black square-neck top, layered grey corset belt, asymmetrical black mini skirt, oversized tartan wrap panel hanging from one hip, multiple silver safety pins, double strap thigh harness, slouchy black boots"}, {"img": "assets/look-027.jpg", "prompt": "oversized navy pinstripe blazer, detached white ruffled collar, grey cropped knit vest, loose black ribbon tie, layered grey plaid skort, asymmetrical white apron panel, multiple silver waist chains, striped knee socks, chunky black loafers, vintage mini briefcase bag"}, {"img": "assets/look-028.jpg", "prompt": "ivory oversized bishop-sleeve blouse, black velvet cropped corset, detachable lace shoulder cape, asymmetrical layered black tutu skirt, white lace apron overlay, decorative black ribbon lacing, silver cross chains, lace thigh-high socks, buckled platform mary janes"}, {"img": "assets/look-029.jpg", "prompt": "white corset-style camisole, black lace-up front, oversized cropped cardigan, pink ribbon sleeve ties, layered grey bubble mini skirt, white lace underskirt, double waist belts, heart-shaped metal buckle, decorative garter straps, white slouch socks, pink platform shoes, miniature heart handbag"}, {"img": "assets/look-030.jpg", "prompt": "fluffy oatmeal sheep bonnet, tiny curled ears, cream pom pom details, sage green oversized capelet, ivory high-neck knit blouse, beige cable-knit corset vest, layered cream ruffle bloomers, sage plaid wraparound skirt panel, wooden buttons, knitted leg warmers, brown suede lace-up boots"}, {"img": "assets/look-031.jpg", "prompt": "oversized faded denim jacket, red contrast stitching, white fitted graphic tank top, indigo denim patchwork corset, layered asymmetrical denim mini skirt, red plaid detachable waist sash, multiple leather belts, silver carabiners, scrunched white leg warmers, chunky sneakers"}, {"img": "assets/look-032.jpg", "prompt": "ivory off-shoulder ribbon knit top, tiny black bow details, grey cropped cardigan, charcoal pleated mini skirt, black lace-trimmed shorts layered underneath, thin black belt, sheer black tights, black platform mary janes, quilted mini shoulder bag, pearl hair clips"}, {"img": "assets/look-033.jpg", "prompt": "faded pink graphic baby tee, white lace long sleeve inner, oversized charcoal zip-up hoodie, black washed denim mini skirt, grey plaid shirt tied around waist, double grommet belt, silver heart keychain, striped arm warmers, black leg warmers, chunky grey sneakers, pink nylon shoulder bag, wired headphones"}, {"img": "assets/look-034.jpg", "prompt": "oversized navy cable-knit cardigan, blue striped collared shirt, grey fitted knit vest, charcoal mini pleated skirt, brown leather belt, navy knee socks, dark brown loafers, burgundy shoulder bag, wired earphones, silver oval pendant necklace"}, {"img": "assets/look-035.jpg", "prompt": "oversized faded blue denim jacket, detachable extra-long sleeves, exaggerated folded collar, black fitted camisole, layered grey denim corset belt, extremely wide baggy jeans, asymmetric denim patchwork panels, exposed contrast stitching, hanging plaid waist sash, double silver belt buckles, chunky black sneakers"}, {"img": "assets/look-036.jpg", "prompt": "oversized white collared shirt, pale blue oversized sailor collar, loose yellow necktie, grey knit vest, layered denim shorts, oversized white undershorts, dangling plush keychains, pastel pink crossbody bag, fluffy wrist warmers, chunky platform sneakers"}, {"img": "assets/look-037.jpg", "prompt": "oversized white asymmetric button-up shirt, black newspaper print panels, exaggerated split bell sleeves, black fitted corset vest, layered black mini skirt, detachable printed fabric train, wide leather belt, silver chain accessories, black knee-high boots"}, {"img": "assets/look-038.jpg", "prompt": "oversized lavender shaggy hoodie, tiny monster horns on hood, mismatched embroidered eyes, detachable fluffy sleeves, white ribbed crop top, grey layered bubble shorts, lavender plaid waist straps, dangling monster plush charms, oversized fuzzy leg warmers, chunky black sneakers, plush monster backpack"}, {"img": "assets/look-039.jpg", "prompt": "oversized grey cropped blazer, exaggerated pointed lapels, extra-long split bell sleeves, black fitted collared shirt, narrow silver necktie, asymmetrical black tailored skort, layered sheer grey side panel, wide black corset belt, decorative thigh buckle straps, black knee-high platform boots"}, {"img": "assets/look-040.jpg", "prompt": "oversized distressed grey knit sweater, white lace collar, black ribbon tie, layered long sleeves, faded charcoal baggy jeans, multiple safety pins, dangling silver chains, striped arm warmers, oversized headphones, chunky black sneakers"}, {"img": "assets/look-041.jpg", "prompt": "black velvet bonnet, oversized charcoal cape collar, chocolate brown high-neck blouse, lace jabot, puffed bishop sleeves, corset-style waist belt, layered black mini skirt, brown tartan overskirt, lace-trimmed asymmetric hem, sheer patterned tights, burgundy buckle shoes, antique key necklace"}, {"img": "assets/look-042.jpg", "prompt": "oversized icy blue technical windbreaker, sculptural high collar, silver reflective panels, asymmetrical detached sleeves, fitted white mock-neck top, layered grey parachute trousers, oversized cargo pockets, translucent waist harness, metallic zipper details, silver chunky sneakers"}, {"img": "assets/look-043.jpg", "prompt": "oversized icy blue hooded capelet, tiny alien horns, fluffy white collar, silver fitted top, asymmetric translucent pleated skirt, moon-shaped buckles, dangling star chains, plush creature pouch, white furry boots"}, {"img": "assets/look-044.jpg", "prompt": "black fitted zip-up hoodie, pink ribbon zipper pull, white cropped camisole, black and pink plaid pleated mini skirt, double side belts, dangling silver chains, striped arm warmers, black leg warmers, chunky platform sneakers, studded mini bag"}, {"img": "assets/look-045.jpg", "prompt": "mint oversized cropped jacket, detachable alien-ear hood, lavender striped fitted shirt, double-layered sleeves, charcoal parachute mini skirt, translucent green waist pouch, silver utility buckles, dangling alien plush keychains, mismatched leg warmers, chunky white sneakers"}, {"img": "assets/look-046.jpg", "prompt": "mustard yellow cropped military jacket, oversized rounded collar, cream ruffled blouse, brown argyle corset vest, dark chocolate balloon shorts, detachable striped apron panel, antique brass buttons, decorative leather straps, cream cable-knit leg warmers, brown lace-up platform boots, vintage doctor bag"}, {"img": "assets/look-047.jpg", "prompt": "oversized burgundy striped shirt, detachable exaggerated pointed collar, charcoal grey fitted corset vest, loosely knotted black necktie, layered grey pleated skirt, black suspender straps, asymmetric tartan waist panel, silver chain accessories, black leg warmers, chunky lace-up shoes"}, {"img": "assets/look-048.jpg", "prompt": "oversized grey bunny-ear zip hoodie, pink contrast lining, detached long striped sleeves, black fitted crop top, layered pink and charcoal mini skirt, asymmetrical belt straps, silver D-rings, bunny paw wrist warmers, grey slouch leg warmers, black chunky sneakers, plush rabbit crossbody bag"}, {"img": "assets/look-049.jpg", "prompt": "color-blocked oversized knit vest, mismatched knitted patches, embroidered tiny stars, oversized white sailor shirt, striped detachable collar, asymmetric suspender skirt, pleated patchwork panels, colorful fabric buttons, striped arm warmers, mismatched knee socks, chunky retro sneakers, miniature toy-shaped shoulder bag"}, {"img": "assets/look-050.jpg", "prompt": "dusty rose lace bonnet, layered ivory lace frills, antique rose corsage, long satin ribbon ties, ivory high-neck blouse, oversized bishop sleeves, dusty pink velvet fitted bodice, taupe floral jacquard long skirt, asymmetric lace apron, pearl waist chain, ribbon lace-up ankle boots"}, {"img": "assets/look-051.jpg", "prompt": "acid lime green oversized zip-up jacket, asymmetric pointed collar, lavender fitted mock-neck top, detached puff sleeves, grey pleated parachute mini skirt, neon green buckle straps, alien-shaped shoulder bag, striped thigh socks, chunky silver sneakers, translucent star hair clips"}, {"img": "assets/look-052.jpg", "prompt": "beret, black beret, felt beret, coarse wool, stiff fabric, leather jacket, black jacket, scarf, dark blue scarf, tartan scarf, oversized scarf, bulky scarf, chunky scarf, muted colors, black turtleneck, a-line skirt, short skirt, mid-thigh skirt, navy skirt, plaid skirt, tweed, wool, thighhighs, dark grey thighhighs, wrinkled legwear, loose thighhighs, chelsea boots, black boots, ankle boots"}, {"img": "assets/look-053.jpg", "prompt": "oversized pastel pink cropped jacket, fluffy monster collar, translucent detached sleeves, black lace camisole, silver layered bubble shorts, holographic belt straps, plush eyeball charms, mismatched socks, chunky platform boots"}, {"img": "assets/look-054.jpg", "prompt": "black and red tartan cat-ear newsboy cap, tiny silver safety-pin ornaments, oversized red plaid cropped jacket, black graphic baby tee, grey pleated mini skirt, black lace-up waist corset, multiple silver chain belts, striped arm warmers, black platform knee boots"}, {"img": "assets/look-055.jpg", "prompt": "lavender oversized zip-up hoodie, detachable puff sleeves, grey fitted sailor-collar top, black pinstripe corset, layered lavender plaid bubble shorts, oversized detachable side bows, miniature plush charms, silver heart buckles, striped arm warmers, grey platform sneakers, plush animal backpack"}, {"img": "assets/look-056.jpg", "prompt": "raspberry red distressed knit cardigan, oversized sleeves, black lace-trimmed camisole, grey layered plaid mini skirt, multiple black ribbon straps, silver heart chain belt, striped arm warmers, slouchy black leg warmers, chunky platform boots"}, {"img": "assets/look-057.jpg", "prompt": "oversized dark brown faux fur cropped jacket, cream lace-trimmed camisole, black pinstripe corset vest, asymmetrical beige plaid mini skirt, detachable teddy bear apron panel, double leather belts, antique silver charms, brown leg warmers, chunky black platform boots, teddy bear shoulder bag"}, {"img": "assets/look-058.jpg", "prompt": "silver metallic ear-flap cap, pale blue cropped track jacket, asymmetric zip-up front, white mesh layered top, charcoal parachute cargo pants, detachable thigh pockets, reflective piping, silver carabiner chains, translucent blue belt, fingerless arm warmers, metallic platform sneakers, holographic mini shoulder bag"}, {"img": "assets/look-059.jpg", "prompt": "oversized black leather bomber jacket, fitted white graphic baby tee, grey low-rise wide-leg sweatpants, black leather belt, white headphones around neck, silver layered necklaces, black baseball cap, oversized black shoulder bag, grey sneakers, mini plush keychain"}, {"img": "assets/look-060.jpg", "prompt": "cropped moss green distressed knit cardigan, oversized uneven sleeves, ivory lace-up camisole, denim maxi skirt, asymmetrical floral mesh overskirt, dangling leaf-shaped charms, layered leather waist belts, lace arm warmers, brown slouchy boots, miniature mushroom shoulder bag"}, {"img": "assets/look-061.jpg", "prompt": "cropped burgundy leather jacket, oversized folded collar, black lace-up camisole, detachable puff sleeves, red tartan asymmetric mini skirt, black lace underskirt, double leather waist belts, cherry embroidery, dangling silver chains, black platform boots"}, {"img": "assets/look-062.jpg", "prompt": "oversized moss green zip-up jacket, pointed monster-ear hood, mismatched patch pockets, charcoal grey fitted tank top, distressed layered cargo shorts, dangling metal clips, monster claw fingerless gloves, striped slouch socks, chunky black sneakers, miniature creature shoulder bag"}, {"img": "assets/look-063.jpg", "prompt": "graphite grey oversized sculptural jacket, exaggerated angular shoulders, extra-long gathered sleeves, black fitted mock-neck top, silver metallic asymmetric wrap skirt, layered black wide-leg trousers, reflective belt straps, chrome hardware, pointed platform boots"}, {"img": "assets/look-064.jpg", "prompt": "cropped chocolate brown suede jacket, oversized cream fur collar, black lace-up camisole, dark brown asymmetric wrap shorts, layered black lace underskirt, western leather waist belt, antique silver concho buckles, dangling star charms, slouchy brown knee-high boots, mini western shoulder bag"}, {"img": "assets/look-065.jpg", "prompt": "oversized baby blue cropped hoodie, detachable white balloon sleeves, black lace camisole, white layered bubble shorts, asymmetric blue plaid apron skirt, black decorative corset straps, silver heart buckles, striped leg warmers, black and white platform sneakers, plush milk carton shoulder bag"}, {"img": "assets/look-066.jpg", "prompt": "oversized black distressed knit sweater, extra-long flared sleeves, white shirt collar peeking underneath, black lace-up corset overlay, extremely wide charcoal denim trousers, layered white lace panels attached to the waist, asymmetric plaid fabric sash, multiple hanging belt ends, silver pendant necklace, black platform sneakers"}, {"img": "assets/look-067.jpg", "prompt": "oversized charcoal grey cropped bomber jacket, exaggerated balloon sleeves, multiple zippered utility pockets, detachable black sleeve straps, black fitted high-neck crop top, layered asymmetrical wrap mini skirt, long hanging belt straps, double silver buckle waist belt, black fitted shorts underneath, sheer grey tights, chunky black lace-up boots"}, {"img": "assets/look-068.jpg", "prompt": "black off-shoulder fitted knit top, asymmetrical neckline, lace-up side details, long flared sleeves, charcoal grey low-rise mini skirt, layered wraparound belt, silver eyelet details, black sheer tights, pointed ankle boots, studded shoulder bag"}, {"img": "assets/look-069.jpg", "prompt": "oversized navy cropped utility jacket, detachable silver padded sleeves, white fitted mock-neck top, multiple zippered chest pockets, charcoal cargo mini skirt, asymmetrical utility apron, star-shaped metal buckles, hanging key rings, grey leg warmers, futuristic chunky sneakers"}, {"img": "assets/look-070.jpg", "prompt": "oversized dusty pink off-shoulder cardigan, extra-long ribbed bell sleeves, charcoal grey fitted corset top, layered grey tulle bubble skirt, ballet wraparound ribbons, distressed lace side panels, double satin waist bows, silver heart chain belt, slouchy leg warmers, worn black ballet sneakers"}, {"img": "assets/look-071.jpg", "prompt": "white oversized puff-sleeve blouse, faded blue denim corset vest, brown leather waist harness, layered indigo denim ruffle mini skirt, asymmetrical plaid apron panel, multiple eyelet belts, antique silver buckles, brown leather shoulder bag, lace-trimmed socks, chunky brown platform boots"}, {"img": "assets/look-072.jpg", "prompt": "black plaid cat-ear cap, oversized dusty pink bomber jacket, black lace-trimmed cropped tank top, white detachable collar, layered pink and black tartan mini skirt, asymmetric garter-style belt details, silver heart carabiners, striped fingerless gloves, pink leg warmers, black buckle platform shoes, heart-shaped chain shoulder bag, plush black cat keychain"}, {"img": "assets/look-073.jpg", "prompt": "cropped baby blue zip-up hoodie, oversized hood, white fitted baby tee, layered grey pleated micro skirt over loose black track shorts, contrast white piping, striped leg warmers, chunky silver sneakers, wired headphones, sporty mini shoulder bag"}, {"img": "assets/look-074.jpg", "prompt": "cream lace strawberry bonnet, red satin ribbon ties, tiny strawberry embroidery, oversized cream puff-sleeve blouse, strawberry red velvet corset vest, cream scalloped collar, red and cream gingham bubble skirt, layered lace petticoat, strawberry charm waist chain, cream lace knee socks, red bow platform mary janes"}, {"img": "assets/look-075.jpg", "prompt": "charcoal grey plaid oversized beret, white plush animal applique, lavender satin bow, oversized distressed lavender knit sweater, white lace collar, black fitted corset belt, grey patchwork cargo mini skirt, detachable lace side drape, silver safety-pin charms, mismatched leg warmers, chunky black platform sneakers"}, {"img": "assets/look-076.jpg", "prompt": "pastel pink oversized cropped hoodie, detachable striped arm warmers, white lace-up camisole, silver heart zipper pulls, pale blue low-rise cargo skirt, double layered ruffle waistband, hanging plush charms, pink leg warmers, chunky white platform sneakers, translucent mini backpack"}, {"img": "assets/look-077.jpg", "prompt": "white fitted lace-trimmed blouse, square neckline, oversized black satin bow, puff sleeves, black fitted knit vest, layered grey ruffle mini shorts, lace-trimmed hem, sheer black tights, slouchy leg warmers, black platform mary janes, silver heart necklace"}, {"img": "assets/look-078.jpg", "prompt": "pink leopard print newsboy cap, oversized black rhinestone zip-up hoodie, white lace-trimmed camisole, pink graphic baby tee, low-rise black denim mini skirt, detachable leopard print waist sash, double grommet belt, silver heart chain, pink leg warmers, black slouchy platform boots, rhinestone shoulder bag, fluffy pink phone charm"}, {"img": "assets/look-079.jpg", "prompt": "white fitted graphic baby tee, pale blue cropped bolero cardigan, denim patchwork mini skirt, white lace waistband, double eyelet belt, blue striped arm warmers, silver charm necklace, white leg warmers, grey platform sneakers, denim shoulder bag with plush keychains"}, {"img": "assets/look-080.jpg", "prompt": "black sleeveless fitted top, oversized translucent grey hooded windbreaker, asymmetrical cape sleeves, reflective silver piping, low-rise extremely baggy grey cargo trousers, oversized detachable knee panels, multiple dangling utility straps, double waist belts, compact black crossbody pouch, chunky silver sneakers"}, {"img": "assets/look-081.jpg", "prompt": "black and pink patchwork bear cap, oversized striped arm warmers, white graphic oversized hoodie, pink gingham cropped vest, black pleated cargo mini skirt, detachable checkered side panels, layered colorful plastic bead necklaces, safety pin decorations, heart-shaped belt buckle, mismatched leg warmers, chunky platform sneakers, plush character backpack, dangling toy keychains"}, {"img": "assets/look-082.jpg", "prompt": "faded blue denim cropped jacket, oversized turned-up collar, black fitted graphic tank top, leopard print waistcoat, low-rise layered denim mini skirt, detachable leopard fabric hip panel, double studded belts, silver chain wallet, black knee-high boots, oversized shoulder bag"}, {"img": "assets/look-083.jpg", "prompt": "red fitted raglan baby tee, white mesh long sleeve inner, oversized grey track jacket, charcoal balloon sweatpants, red plaid fabric belt, white drawstring waist detail, silver hoop earrings, red baseball cap, fingerless knit gloves, white chunky sneakers, black crossbody bag with cherry plush charm"}, {"img": "assets/look-084.jpg", "prompt": "oversized white fluffy cape hoodie, rounded ghost-shaped hood, pale blue oversized ribbon collar, fitted grey camisole, layered white ruffle mini skirt, translucent organza side panels, silver star buckles, fluffy detached wrist cuffs, white scrunched leg warmers, icy blue platform sneakers, ghost plush bag"}, {"img": "assets/look-085.jpg", "prompt": "oversized white ruffle blouse, pale blue sailor collar, black velvet ribbon tie, fitted grey corset vest, extremely baggy faded blue jeans, white lace side inserts, dangling silver chains, double-layered belt, fluffy white leg warmers, chunky white sneakers, angel wing shoulder bag"}, {"img": "assets/look-086.jpg", "prompt": "brown velvet puff-sleeve blouse, high lace collar, ivory jabot, antique gold buttons, fitted corset waist, chocolate brown pinafore dress, asymmetrical tiered skirt, scalloped hem, tiny ribbon details, lace-trimmed bloomers, cream cable-knit knee socks, brown lace-up platform shoes, miniature heart-shaped handbag"}, {"img": "assets/look-087.jpg", "prompt": "oversized white short-sleeve shirt, loose charcoal tie, black fitted tank top, layered grey denim apron skirt, asymmetric split front panels, oversized cargo pockets, long hanging side straps, black wide-leg trousers underneath, double thigh buckle straps, silver chain accessories, black skate sneakers"}, {"img": "assets/look-088.jpg", "prompt": "dusty pink off-shoulder knit top, black lace-up front panel, detachable long flared sleeves, black distressed denim mini skirt, layered pink lace underskirt, double studded belts, silver heart chains, black ribbon choker, striped arm warmers, black platform mary janes"}, {"img": "assets/look-089.jpg", "prompt": "petrol blue sheer high-neck blouse, dramatic translucent bell sleeves, black velvet lace-up corset, asymmetric fishtail maxi skirt, layered scalloped mesh panels, iridescent blue satin side drapes, pearl waist chains, shell-shaped silver brooch, black lace gloves, pointed ankle boots"}, {"img": "assets/look-090.jpg", "prompt": "fitted cherry red graphic baby tee, oversized dusty pink bolero with extra-long flared sleeves, charcoal grey pleated mini skirt, pink gingham waist ruffle, black lace underskirt, double heart-shaped belt buckles, dangling cherry charms, striped arm warmers, black platform mary janes"}, {"img": "assets/look-091.jpg", "prompt": "ivory floral lace bonnet, tiny white daisy appliques, butter yellow ribbon ties, sage green puff-sleeve blouse, ivory embroidered pinafore dress, yellow gingham waist panel, layered scalloped skirt, daisy-shaped buttons, floral lace ankle socks, cream ribbon mary jane shoes, woven flower basket bag"}, {"img": "assets/look-092.jpg", "prompt": "brown plaid teddy bear ear cap, tiny bear face embroidery, red gingham ribbon, oversized beige duffle jacket, cream cable-knit sweater, brown suspender shorts, red checked detachable apron panel, lace-trimmed bloomers, miniature bear pouch, cream ribbed leg warmers, brown platform mary janes"}, {"img": "assets/look-093.jpg", "prompt": "brown newsboy cap, brown ribbon, pink strapless dress, polka dot print, pleated skirt, brown leather bomber jacket, brown slouchy knee-high boots, brown shoulder bag, cherry bag charm"}, {"img": "assets/look-094.jpg", "prompt": "oversized black knit sweater vest, white polo shirt, layered sleeves, brown ruffle shorts, dark tights, white knit leg warmers, pom-pom leg warmers, chunky sneakers, black earmuffs, teddy bear backpack"}, {"img": "assets/look-095.jpg", "prompt": "oversized white zip-up hoodie, detached balloon sleeves, pale pink fitted camisole, double ribbon chest straps, silver heart zipper charms, grey low-rise cargo mini skirt, layered lace waistband, pink grommet belt, dangling keychains, mismatched leg warmers, white platform sneakers, plush bunny shoulder bag"}, {"img": "assets/look-096.jpg", "prompt": "cropped black velvet jacket, oversized gathered sleeves, burgundy satin ribbon lacing along the cuffs, white high-neck lace blouse, black fitted corset vest, asymmetrical charcoal layered mini skirt, burgundy tartan hip drape, silver chain waist accessories, black sheer tights, platform buckle boots"}, {"img": "assets/look-097.jpg", "prompt": "powder blue hooded capelet, oversized fluffy collar, silver snowflake clasps, white cable-knit dress, bell-shaped sleeves, pearl button details, detachable fur cuffs, layered pleated skirt, pale blue organza underskirt, white ribbon waist sash, fluffy earmuffs, white fur-trimmed boots, crystal snowflake brooch"}, {"img": "assets/look-098.jpg", "prompt": "oversized white cropped zip jacket, detachable translucent wing-shaped sleeves, silver fitted mock-neck top, holographic chest harness, asymmetric grey pleated mini skirt, pixel heart embroidery, silver utility belt, white fluffy arm warmers, metallic platform sneakers, tiny angel wing shoulder bag"}, {"img": "assets/look-099.jpg", "prompt": "lavender asymmetric cropped hoodie, oversized detached sleeves, translucent mesh shoulder panels, black fitted lace camisole, grey low-rise cargo pants, holographic side pockets, double silver waist chains, dangling star charms, striped purple leg warmers, chunky metallic sneakers"}, {"img": "assets/look-100.jpg", "prompt": "oversized camel brown tweed blazer, exaggerated brown leopard print fitted camisole, oversized faded black zip-up hoodie, cream lace-trimmed inner top, low-rise dark brown cargo pants, leopard print belt, layered silver chain waist belt, brown faux fur bag charm, black baseball cap, slouchy brown leg warmers, chunky black sneakers, leopard print shoulder bag"}, {"img": "assets/look-101.jpg", "prompt": "oversized camel brown tweed blazer, exaggerated pointed lapels, burgundy striped collared shirt, black velvet waistcoat, loosely tied narrow necktie, asymmetrical dark plaid pleated skirt, leather book strap harness, antique brass buttons, patterned knee socks, polished chunky loafers, vintage satchel bag"}, {"img": "assets/look-102.jpg", "prompt": "navy oversized duffle coat, wooden toggle fasteners, white fluffy pom-pom details, pale gray knit dress, ivory leg warmers, brown winter boots"}, {"img": "assets/look-103.jpg", "prompt": "mushroom-shaped brown beret, cream oversized Peter Pan collar, caramel brown knit sweater, wooden toggle details, puff sleeves, beige pinafore dress, gathered apron overlay, embroidered mushroom motifs, uneven tiered skirt, lace-trimmed bloomers, ribbed knee socks, suede ankle boots, tiny mushroom basket bag"}, {"img": "assets/look-104.jpg", "prompt": "oversized leopard print faux fur jacket, black fitted square-neck top, layered grey pinstripe corset vest, black lace-trimmed tiered mini skirt, double silver chain belts, wide studded leather waist belt, layered cross necklaces, leopard print shoulder bag, black slouchy leg warmers, chunky platform boots"}, {"img": "assets/look-105.jpg", "prompt": "1.2::strawberry pink::, oversized cream cable-knit cardigan, asymmetric button closure, strawberry-shaped buttons, pink satin ribbon lacing, scalloped knit collar, puff sleeves, layered white lace camisole, dusty pink bubble skirt, ruffled hem, white lace bloomers, pink leg warmers, cream platform loafers, strawberry charm necklace"}, {"img": "assets/look-106.jpg", "prompt": "fluffy white bunny bonnet, long floppy pink-lined ears, tiny pom pom ties, pink heart embroidery, oversized white sailor-collar cardigan, dusty pink fitted knit top, grey plaid suspender skirt, white lace underskirt, bunny-shaped waist pouch, pink ribbon leg warmers, white platform sneakers"}, {"img": "assets/look-107.jpg", "prompt": "oversized faded black band graphic tee, acid green striped detachable sleeves, black denim micro skort, layered distressed grey mesh overskirt, silver studded waist harness, dangling safety-pin charms, asymmetric leg warmers, chunky black sneakers, oversized studded shoulder bag"}, {"img": "assets/look-108.jpg", "prompt": "oversized lavender fluffy bolero, monster-eye embroidered hood, white fitted camisole, detachable furry arm warmers, grey layered cargo shorts, lavender plaid waist panel, multiple plush monster charms, oversized fuzzy leg warmers, black platform sneakers, monster-shaped mini backpack"}, {"img": "assets/look-109.jpg", "prompt": "chocolate brown cropped cable-knit cardigan, oversized cream collared shirt, burgundy velvet ribbon tie, beige fitted knit vest, brown plaid pleated mini skirt, thin leather belt, cream ribbed leg warmers, dark brown ballet mary janes, burgundy shoulder bag, pearl hair clips"}, {"img": "assets/look-110.jpg", "prompt": "dusty rose floral bonnet, cream lace ruffle trim, oversized faded brown cardigan, ivory puff-sleeve blouse, burgundy velvet ribbon tie, brown plaid pinafore dress, asymmetric lace apron panel, antique cameo brooch, layered pearl necklaces, cream frilled knee socks, worn burgundy mary jane platforms, miniature vintage doll handbag"}, {"img": "assets/look-111.jpg", "prompt": "oversized forest green varsity jacket, contrasting mustard yellow striped balloon sleeves, cream polo shirt, brown argyle knit vest, mustard pleated skort, detachable striped waist sash, retro embroidered patches, oversized sporty wristbands, slouchy cream socks, vintage running sneakers, mini duffel shoulder bag"}, {"img": "assets/look-112.jpg", "prompt": "leopard print oversized hooded faux fur jacket, black fitted halter top, mocha brown lace-up corset belt, black bubble mini skirt, detachable leopard print side drape, double eyelet belts, silver chain wallet, furry leg warmers, brown platform boots, miniature animal-shaped handbag"}, {"img": "assets/look-113.jpg", "prompt": "oversized blue striped shirt, charcoal grey cropped V-neck knit vest, embroidered crest, loose sleeves, navy pleated mini skirt, thin brown leather belt, white lace-trimmed socks, brown chunky loafers, burgundy shoulder bag, ribbon hair clip"}, {"img": "assets/look-114.jpg", "prompt": "oversized black cropped utility jacket, angular padded shoulders, extra-long detachable sleeves, grey fitted collared shirt, narrow black ribbon tie, layered black corset vest, high-waisted charcoal cargo shorts, asymmetrical hanging fabric panels, wide double buckle belt, oversized grey leg warmers, black chunky sneakers"}, {"img": "assets/look-115.jpg", "prompt": "black lace ribbon bonnet, burgundy rose corsage, fitted black off-shoulder blouse, oversized bell sleeves with lace cuffs, burgundy velvet corset belt, black layered bubble skirt, lace-trimmed underskirt, double satin waist bows, pearl rosary necklace, sheer patterned tights, burgundy ribbon lace-up platform shoes, heart-shaped velvet handbag"}, {"img": "assets/look-116.jpg", "prompt": "cherry red fitted cardigan with oversized puff sleeves, white lace-trimmed bustier, black velvet ribbon necktie, black tartan pleated mini skirt, detachable white lace bustle, red satin side bows, silver heart-shaped belt buckle, layered pearl and chain necklaces, black lace stockings, glossy platform mary janes"}, {"img": "assets/look-117.jpg", "prompt": "cream off-shoulder knit top, brown floral lace camisole layered over, oversized mocha cardigan worn loosely, faded blue wide-leg jeans, brown leather double belt, plaid fabric tied around hip, chocolate brown newsboy cap, cream knitted arm warmers, brown suede sneakers, vintage shoulder bag with teddy bear keychain"}, {"img": "assets/look-118.jpg", "prompt": "burgundy off-shoulder cable-knit sweater, wide folded ribbed neckline, oversized ribbon bow on chest, fitted waist, long voluminous bell sleeves, ribbed cuffs and hem, black pleated mini skirt, ivory ribbed thigh-high socks, black platform Mary Jane shoes, black shoulder bag, black choker with pendant"}, {"img": "assets/look-119.jpg", "prompt": "oversized black asymmetric zip-up jacket, violet contrast piping, one exaggerated draped sleeve, one fitted sleeve, abstract graphic print inner top, layered black wide-leg trousers, violet mesh side panels, multiple waist straps, silver carabiners, futuristic chunky boots"}, {"img": "assets/look-120.jpg", "prompt": "oversized grey puppy-ear hoodie, lavender fluffy lining, mismatched embroidered eyes, white fitted top, holographic cargo mini skirt, silver buckle straps, dangling pixel plush charms, fluffy leg warmers, chunky sneakers"}, {"img": "assets/look-121.jpg", "prompt": "oversized olive military jacket, large utility pockets, cream ribbed turtleneck, brown argyle knit vest, asymmetrical dark brown pleated skirt, plaid wraparound waist panel, distressed leather double belt, antique silver carabiners, brown slouchy leg warmers, heavy platform lace-up boots, vintage messenger bag"}, {"img": "assets/look-122.jpg", "prompt": "deep burgundy cropped jacket, oversized rounded lapels, double row pearl buttons, white frilled blouse, detachable cherry red neck bow, fitted waistcoat, high-waisted plaid bubble skirt, layered lace petticoat, decorative side buckles, burgundy knee socks, black patent platform loafers, cherry-shaped coin purse"}, {"img": "assets/look-123.jpg", "prompt": "mint green cropped cardigan, scalloped collar, pink satin ribbon buttons, white puff-sleeve blouse, layered strawberry pink bustier, cream skirt, asymmetric ruffle panels, tiny embroidered heart details, striped knee socks, pastel leg warmers, pink platform mary janes, miniature ice cream cone handbag"}, {"img": "assets/look-124.jpg", "prompt": "oversized charcoal grey button-up shirt, dramatic ruffled cuffs, black lace neck ribbon, fitted black bustier layered over the shirt, low-rise wide black trousers, detachable burgundy plaid overskirt panel, double leather waist belts, hanging silver chains, pointed black platform shoes"}, {"img": "assets/look-125.jpg", "prompt": "sage green distressed knit bonnet, tiny floral ribbon pins, oversized oatmeal off-shoulder sweater, ivory lace camisole, asymmetrical floral lace skirt, faded olive cargo mini skirt layered underneath, frayed lace panels, antique silver waist chain, mismatched striped arm warmers, slouchy leg warmers, worn brown lace-up boots, crochet flower shoulder bag"}, {"img": "assets/look-126.jpg", "prompt": "cherry red cropped cardigan, white square-neck lace camisole, tiny ribbon buttons, faded blue low-rise denim mini skirt, brown leather belt, white lace-trimmed knee socks, burgundy mary jane shoes, small cherry shoulder bag, silver heart necklace, red ribbon hair clips"}, {"img": "assets/look-127.jpg", "prompt": "ivory oversized ruffled blouse, dramatic puff sleeves, black velvet lace-up corset, high-neck lace collar, layered black and ivory lace skirt, scalloped apron overlay, antique gold chain belt, ornate cross pendant, black lace stockings, chunky buckle shoes, vintage coffin-shaped handbag"}, {"img": "assets/look-128.jpg", "prompt": "oversized faded denim jacket, detachable faux fur collar, ivory lace camisole, brown fitted knit top underneath, dark brown A-line mini skirt, double buckle belt, lace-trimmed socks, dark brown western boots, vintage leather shoulder bag"}, {"img": "assets/look-129.jpg", "prompt": "dark plum velvet cropped jacket, dramatic puff sleeves, black sheer high-neck blouse, charcoal fitted corset, layered grey ruffle mini skirt, purple tartan side panels, multiple silver waist chains, black lace gloves, over-the-knee platform boots, velvet ribbon handbag"}, {"img": "assets/look-130.jpg", "prompt": "oversized cream animal-ear hoodie, fluffy bear-ear hood, oversized sleeves, pastel pink striped inner shirt, grey denim cargo shorts, exposed white layered hem, dangling teddy bear keychains, mismatched leg warmers, fluffy pom-pom details, chunky black sneakers, plush bear backpack"}, {"img": "assets/look-131.jpg", "prompt": "mint green oversized graphic tee, white striped long sleeve inner, charcoal grey oversized zip-up hoodie, black wide-leg parachute pants, detachable plaid waist panel, layered carabiner keychains, black baseball cap, silver wired headphones, grey fingerless gloves, black skate sneakers, mint mini shoulder bag"}, {"img": "assets/look-132.jpg", "prompt": "ivory fluffy bonnet, oversized cream boucle cardigan, cloud-shaped collar, tiny pearl buttons, balloon sleeves, knitted cable panels, detachable sheep-ear hood, beige suspender dress, layered ruffle bloomers, fluffy pom-pom leg warmers, cream fur-trimmed boots, miniature wool sheep pouch"}, {"img": "assets/look-133.jpg", "prompt": "oversized white ruffle-collar shirt, black oversized sleeveless corset vest, loose striped necktie, layered black pleated mini skirt, detachable white lace apron panel, double leather harness belts, silver cross pendants, striped arm warmers, black platform knee boots, vintage leather satchel"}, {"img": "assets/look-134.jpg", "prompt": "pink off-shoulder knit top, white lace camisole underneath, asymmetric long sleeves, black ribbon shoulder straps, silver heart buckle, layered grey pleated mini skirt, pink checkered waist belt, decorative side bows, frilled detached shorts, slouchy white leg warmers, chunky black mary janes"}, {"img": "assets/look-135.jpg", "prompt": "translucent icy blue hooded headscarf, silver star hair clips, pale blue sheer bolero with exaggerated bell sleeves, white fitted camisole, holographic corset belt, silver pleated micro skirt, asymmetric translucent mesh overskirt, dangling star charms, metallic arm cuffs, white leg warmers with blue ribbons, silver platform sneakers, transparent star-shaped shoulder bag"}, {"img": "assets/look-136.jpg", "prompt": "beret, brown beret, plaid beret, hat bow, ribbon on hat, jacket, brown jacket, suede jacket, fur-trimmed jacket, fur collar, fur-trimmed sleeves, buckle, leather straps, sweater vest, brown sweater vest, knit vest, white shirt, collared shirt, oversized shirt, loose shirt, wrinkled clothes, crumpled shirt, shirt tucked in, long skirt, straight skirt, mid-calf skirt, dark brown skirt, tartan skirt, plaid skirt, grey socks, loose socks, slouch socks, mid-calf socks, black shoes, chunky shoes, platform shoes, thick soles"}, {"img": "assets/look-137.jpg", "prompt": "navy oversized cropped blazer, double-layered pointed collar, grey fitted knit top, detachable striped necktie, asymmetrical navy pleated skirt, one oversized cargo pocket, decorative side buckles, long grey socks, black platform loafers"}, {"img": "assets/look-138.jpg", "prompt": "oversized navy graphic sweatshirt, pale blue striped collared shirt underneath, grey denim micro shorts, black lace-trimmed boxer shorts peeking out, blue plaid waist wrap, double silver chain belt, navy striped arm warmers, slouchy grey socks, black skate sneakers, oversized blue messenger bag, wired silver headphones"}, {"img": "assets/look-139.jpg", "prompt": "charcoal plaid baker boy cap, oversized faded black graphic sweatshirt, white wrinkled collared shirt layered underneath, red tartan pleated mini skirt, oversized detachable flannel waist wrap, distressed black knit leg warmers, layered leather belts, silver padlock necklace, black lace-up combat boots, worn canvas messenger bag, plaid ribbon hair clips"}, {"img": "assets/look-140.jpg", "prompt": "pale aqua translucent oversized bolero, scalloped mesh sleeves, white fitted halter top, iridescent ribbon harness, silver shell-shaped buckles, layered blue-grey bubble skirt, dangling pearl chains, sheer ruffle leg warmers, jellyfish plush keychain, icy blue platform shoes"}, {"img": "assets/look-141.jpg", "prompt": "oversized dark brown leather bomber jacket, cream fitted off-shoulder top, delicate lace camisole underneath, low-rise charcoal pleated mini skirt, double waist belts, silver chain details, dark grey leg warmers, brown slouchy boots, crescent shoulder bag"}, {"img": "assets/look-142.jpg", "prompt": "black velvet gothic bonnet, burgundy ruffled brim, silver cross ornaments, long black ribbon ties, burgundy high-neck blouse, black lace-up corset, oversized bishop sleeves, layered black asymmetrical skirt, burgundy plaid underskirt, silver chain waist harness, black lace tights, buckled platform boots"}, {"img": "assets/look-143.jpg", "prompt": "mint green oversized track jacket, red contrast piping, white fitted graphic baby tee, detachable striped necktie, red plaid layered mini skirt, double silver waist chains, soda-can shaped bag charm, mismatched striped socks, white platform sneakers, colorful plastic hair clips"}, {"img": "assets/look-144.jpg", "prompt": "oversized white padded jacket, black contrast piping, detachable lavender scarf, fluffy earmuffs, layered black harness vest, silver zipper pockets, loose grey cargo trousers, multiple hanging straps, small plush animal pouch, black platform sneakers"}, {"img": "assets/look-145.jpg", "prompt": "grey oversized off-shoulder blouse, dramatic gathered bishop sleeves, black mesh high-neck inner layer, multiple black harness straps across shoulders and waist, structured black pleated bubble skirt, asymmetrical sheer overskirt, silver D-ring details, double thigh straps, black platform ankle boots"}, {"img": "assets/look-146.jpg", "prompt": "oversized olive green hooded capelet, cream cable-knit oversized sweater, brown floral patchwork corset vest, layered cream lace midi skirt, asymmetric checked apron overlay, decorative wooden buttons, multiple leather waist straps, knitted fingerless gloves, brown lace-up boots, vintage leather pouch bag"}, {"img": "assets/look-147.jpg", "prompt": "navy blue lace bonnet, tiny blueberry embroidery, white floral appliques, pale blue satin ribbon ties, oversized white puff-sleeve blouse, navy velvet corset dress, blue gingham layered skirt, scalloped white lace apron, blueberry charm necklace, navy lace knee socks, white and navy platform mary janes"}, {"img": "assets/look-148.jpg", "prompt": "dark chocolate brown gothic dress, ivory lace blouse, large ribbon bow, fitted corset waist, layered ruffle skirt, cream cable-knit leg warmers, brown lace-up boots"}, {"img": "assets/look-149.jpg", "prompt": "strawberry pink beret, tiny strawberry hair clips, cream lace collar blouse, pastel pink knitted cardigan, red tartan jumper skirt, white ruffled underskirt, strawberry embroidered pockets, gingham ribbon waist bow, heart-shaped pearl necklace, frilly white ankle socks, cherry red buckle mary janes"}, {"img": "assets/look-150.jpg", "prompt": "black feather fascinator, ivory pearl hairpins, sheer white high-neck blouse, black velvet ribbon choker, ivory satin corset gown, layered black lace overskirt, swan feather shoulder cape, silver swan brooch, pearl waist chain, sheer black thigh-high stockings, black pointed-toe ribbon heels"}];
+const COVER_IMG = "assets/cover.jpg";
+const PAGE_SIZE = 15;
+const pageCount = Math.max(1, Math.ceil(LOOKS.length / PAGE_SIZE));
+let view = "cover";
+let page = 0;
+let gachaPhase = "idle"; // idle | shaking | revealed
+let drawnIdx = -1;
+let gachaTimer = null;
+
+const app = document.getElementById("app");
+const dialogRoot = document.getElementById("dialog-root");
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : "{" + k + "}"));
+const lookNo = (i) => "No." + String(i + 1).padStart(2, "0");
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (_) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (_) { return false; }
+  }
+}
+
+function promptBlockHTML(prompt, big) {
+  const head = `<div class="pb-head"><p class="pb-title">${esc(TEXTS.prompt_heading)}</p>` +
+    (prompt ? `<button type="button" class="copy-btn" data-copy>${esc(TEXTS.prompt_copy_label)}</button>` : "") + `</div>`;
+  const body = prompt
+    ? `<p class="pb-text${big ? " big" : ""}">${esc(prompt)}</p>`
+    : `<p class="pb-empty">${esc(TEXTS.prompt_empty_text)}</p>`;
+  return head + body + `<p class="pb-fail hidden"></p>`;
+}
+
+function wirePromptBlock(root, prompt) {
+  const btn = root.querySelector("[data-copy]");
+  if (!btn) return;
+  const fail = root.querySelector(".pb-fail");
+  btn.addEventListener("click", async () => {
+    const ok = await copyText(prompt);
+    if (ok) {
+      btn.textContent = TEXTS.prompt_copied_label;
+      fail.classList.add("hidden");
+      setTimeout(() => { btn.textContent = TEXTS.prompt_copy_label; }, 2000);
+    } else {
+      fail.textContent = TEXTS.prompt_copy_failed_text;
+      fail.classList.remove("hidden");
+    }
+  });
+}
+
+/* ---------------- cover view ---------------- */
+function renderCover() {
+  view = "cover";
+  const range = pageCount > 1 ? `p1〜p${pageCount}` : "p1";
+  app.innerHTML = `
+  <main class="cover-main">
+    <div class="poster">
+      <div class="poster-head">
+        <div class="issue-row"><span>${esc(TEXTS.cover_issue)}</span><span class="sub">${esc(TEXTS.cover_subtitle)}</span></div>
+        <h1>${esc(TEXTS.cover_title)}<span class="diamond" aria-hidden="true"></span></h1>
+        <p class="tagline">${esc(TEXTS.cover_tagline)}</p>
+      </div>
+      <div class="cover-img-wrap">
+        <img src="${COVER_IMG}" alt="表紙のイラスト" fetchpriority="high" decoding="async" />
+        <span class="new-badge" aria-hidden="true">${esc(TEXTS.cover_new_badge)}</span>
+        <p class="cover-caption">${esc(TEXTS.cover_caption)}</p>
+      </div>
+      <button type="button" class="open-bar" id="open-btn" aria-label="ルックブックを開く">${esc(TEXTS.cover_open_label)} →</button>
+    </div>
+    <p class="tap-hint">${esc(TEXTS.cover_tap_hint)}</p>
+    <div class="contents">
+      <h2>${esc(TEXTS.contents_heading)}</h2>
+      <ul>
+        <li><span>${esc(TEXTS.contents_gacha_label)}</span></li>
+        <li><span>${esc(fill(TEXTS.contents_list_template, { count: LOOKS.length }))}</span><span class="pg">${range}</span></li>
+        <li><span>${esc(TEXTS.contents_prompt_label)}</span></li>
+      </ul>
+    </div>
+  </main>`;
+  document.getElementById("open-btn").addEventListener("click", () => { renderArchive(); window.scrollTo(0, 0); });
+}
+
+/* ---------------- gacha ---------------- */
+const CAPSULE_SVG = `<svg width="120" height="132" viewBox="0 0 120 132" role="presentation">
+  <ellipse cx="60" cy="122" rx="34" ry="6" fill="#d9d9d6" />
+  <rect x="38" y="96" width="44" height="22" rx="6" fill="#141414" />
+  <rect x="52" y="86" width="16" height="12" rx="3" fill="#000000" />
+  <circle cx="60" cy="52" r="40" fill="rgba(20,20,20,0.04)" stroke="#141414" stroke-width="2" />
+  <circle cx="46" cy="62" r="11" fill="#d92323" />
+  <circle cx="66" cy="70" r="11" fill="#141414" />
+  <circle cx="72" cy="44" r="11" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+  <circle cx="48" cy="38" r="11" fill="#9a9a9a" />
+  <circle cx="60" cy="56" r="11" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+</svg>`;
+
+function gachaHTML() {
+  let inner = "";
+  if (gachaPhase === "revealed" && drawnIdx >= 0) {
+    const look = LOOKS[drawnIdx];
+    inner = `<div class="reveal gacha-reveal">
+      <p class="pick-line">
+        <span class="sparkle" style="top:-12px; left:16%; font-size:18px;" aria-hidden="true">✦</span>
+        <span class="sparkle" style="top:-8px; right:18%; font-size:14px; color:var(--text); animation-delay:.15s;" aria-hidden="true">✦</span>
+        <span class="sparkle" style="top:24px; right:8%; font-size:16px; animation-delay:.3s;" aria-hidden="true">✧</span>
+        <span class="no">${lookNo(drawnIdx)}</span><span class="pick">${esc(TEXTS.gacha_pick_label)}</span>
+      </p>
+      <div class="prompt-wrap" id="gacha-prompt">${promptBlockHTML(look.prompt, true)}</div>
+      <div class="again-row"><button type="button" class="again-btn" id="gacha-again">${esc(TEXTS.gacha_again_label)}</button></div>
+    </div>`;
+  } else {
+    const status = gachaPhase === "shaking" ? TEXTS.gacha_shaking_text
+      : LOOKS.length > 0 ? fill(TEXTS.gacha_count_template, { count: LOOKS.length }) : TEXTS.gacha_empty_text;
+    inner = `<div class="capsule-zone">
+      <div class="${gachaPhase === "shaking" ? "gacha-shaking" : ""}" aria-hidden="true">${CAPSULE_SVG}</div>
+      <p class="gacha-status" role="status">${esc(status)}</p>
+      <button type="button" class="draw-btn" id="gacha-draw" ${LOOKS.length === 0 || gachaPhase === "shaking" ? "disabled" : ""}>${gachaPhase === "shaking" ? esc(TEXTS.gacha_drawing_label) : esc(TEXTS.gacha_draw_label)}</button>
+    </div>`;
+  }
+  return `<section class="gacha" aria-label="コーデガチャ">
+    <div class="gacha-head"><h2>${esc(TEXTS.gacha_heading)}</h2><span class="gacha-side">${esc(TEXTS.gacha_side_label)}</span></div>
+    <p class="gacha-lead">${esc(TEXTS.gacha_lead)}</p>
+    <div id="gacha-body">${inner}</div>
+  </section>`;
+}
+
+function wireGacha() {
+  const drawBtn = document.getElementById("gacha-draw");
+  if (drawBtn) drawBtn.addEventListener("click", drawGacha);
+  const againBtn = document.getElementById("gacha-again");
+  if (againBtn) againBtn.addEventListener("click", drawGacha);
+  const gp = document.getElementById("gacha-prompt");
+  if (gp && drawnIdx >= 0) wirePromptBlock(gp, LOOKS[drawnIdx].prompt);
+}
+
+function drawGacha() {
+  if (LOOKS.length === 0 || gachaPhase === "shaking") return;
+  gachaPhase = "shaking"; drawnIdx = -1;
+  refreshGacha();
+  gachaTimer = setTimeout(() => {
+    drawnIdx = Math.floor(Math.random() * LOOKS.length);
+    gachaPhase = "revealed";
+    refreshGacha();
+  }, 1400);
+}
+
+function refreshGacha() {
+  const sec = document.querySelector("section.gacha");
+  if (!sec) return;
+  const tmp = document.createElement("div");
+  tmp.innerHTML = gachaHTML();
+  sec.replaceWith(tmp.firstElementChild);
+  wireGacha();
+}
+
+/* ---------------- grid + pager ---------------- */
+function pagerHTML() {
+  if (pageCount <= 1) return "";
+  const start = page * PAGE_SIZE + 1;
+  const end = Math.min(LOOKS.length, (page + 1) * PAGE_SIZE);
+  let nums = "";
+  for (let i = 0; i < pageCount; i++) {
+    nums += `<button type="button" data-page="${i}" aria-label="一覧のp.${String(i + 1).padStart(2, "0")}へ" ${i === page ? 'class="cur" aria-current="page"' : ""}>${i + 1}</button>`;
+  }
+  return `<nav class="pager" aria-label="一覧のページ切り替え">
+    <div class="pager-row">
+      <button type="button" class="pager-btn" data-prev ${page === 0 ? "disabled" : ""}>${esc(TEXTS.pager_prev_label)}</button>
+      <p class="pager-label">${esc(TEXTS.pager_page_label)} ${page + 1} / ${pageCount}</p>
+      <button type="button" class="pager-btn next" data-next ${page >= pageCount - 1 ? "disabled" : ""}>${esc(TEXTS.pager_next_label)}</button>
+    </div>
+    <div class="pager-nums">${nums}</div>
+    <p class="pager-range">${esc(fill(TEXTS.pager_range_template, { start, end, total: LOOKS.length, size: PAGE_SIZE }))}</p>
+  </nav>`;
+}
+
+function gridHTML() {
+  const tilts = [-0.7, 0.5, -0.35];
+  const from = page * PAGE_SIZE;
+  const slice = LOOKS.slice(from, from + PAGE_SIZE);
+  let cards = "";
+  slice.forEach((look, j) => {
+    const i = from + j;
+    const gp = look.prompt
+      ? `<p class="gp-text">${esc(look.prompt)}</p>
+         <button type="button" class="gp-copy" data-gp-copy="${i}" aria-label="${lookNo(i)} のプロンプトをコピー">${esc(TEXTS.prompt_copy_label)}</button>
+         <p class="gp-fail hidden" data-gp-fail="${i}"></p>`
+      : `<p class="gp-empty">${esc(TEXTS.grid_prompt_empty_text)}</p>`;
+    cards += `<li class="card" style="transform: rotate(${tilts[i % 3]}deg)">
+      <button type="button" class="thumb-btn" data-open="${i}" aria-label="${lookNo(i)} を大きく見る">
+        <img src="${look.img}" alt="コーデ ${lookNo(i)}" loading="lazy" decoding="async" />
+        <span class="no">${lookNo(i)}</span>
+      </button>
+      <div class="gp">${gp}</div>
+    </li>`;
+  });
+  return `<div class="page-slide" id="grid-wrap"><ul class="grid">${cards}</ul></div>`;
+}
+
+function renderArchive() {
+  view = "archive";
+  app.innerHTML = `
+  <main class="archive-main">
+    <header class="page-header">
+      <button type="button" class="pill" id="back-btn">${esc(TEXTS.back_to_cover_label)}</button>
+      <p class="ttl">${esc(TEXTS.cover_title)}</p>
+      <span class="spacer pill" aria-hidden="true">${esc(TEXTS.back_to_cover_label)}</span>
+    </header>
+    <div id="gacha-slot">${gachaHTML()}</div>
+    <section class="grid-section" id="grid-section" aria-label="全ルック一覧">
+      <div class="grid-head"><h2>${esc(TEXTS.archive_heading)}</h2><span class="grid-count">${LOOKS.length} ${esc(TEXTS.archive_count_suffix)}</span></div>
+      <p class="grid-lead">${esc(TEXTS.archive_lead)}</p>
+      <div id="pager-top">${pagerHTML()}</div>
+      <div id="grid-slot">${gridHTML()}</div>
+      <div id="pager-bottom">${pagerHTML()}</div>
+    </section>
+    <footer><p>${esc(TEXTS.footer_note)}</p></footer>
+  </main>`;
+  document.getElementById("back-btn").addEventListener("click", () => { renderCover(); window.scrollTo(0, 0); });
+  wireGacha();
+  wireGrid();
+}
+
+function refreshGrid(scroll) {
+  document.getElementById("pager-top").innerHTML = pagerHTML();
+  document.getElementById("pager-bottom").innerHTML = pagerHTML();
+  document.getElementById("grid-slot").innerHTML = gridHTML();
+  wireGrid();
+  if (scroll) {
+    const sec = document.getElementById("grid-section");
+    if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function goToPage(next) {
+  const clamped = Math.min(Math.max(next, 0), pageCount - 1);
+  if (clamped === page) return;
+  page = clamped;
+  refreshGrid(true);
+}
+
+function wireGrid() {
+  document.querySelectorAll("[data-page]").forEach((b) =>
+    b.addEventListener("click", () => goToPage(parseInt(b.dataset.page, 10))));
+  document.querySelectorAll("[data-prev]").forEach((b) =>
+    b.addEventListener("click", () => goToPage(page - 1)));
+  document.querySelectorAll("[data-next]").forEach((b) =>
+    b.addEventListener("click", () => goToPage(page + 1)));
+  document.querySelectorAll("[data-open]").forEach((b) =>
+    b.addEventListener("click", () => openDetail(parseInt(b.dataset.open, 10))));
+  document.querySelectorAll("[data-gp-copy]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      const i = parseInt(b.dataset.gpCopy, 10);
+      const ok = await copyText(LOOKS[i].prompt);
+      const fail = document.querySelector(`[data-gp-fail="${i}"]`);
+      if (ok) {
+        b.textContent = TEXTS.prompt_copied_label;
+        if (fail) fail.classList.add("hidden");
+        setTimeout(() => { b.textContent = TEXTS.prompt_copy_label; }, 2000);
+      } else if (fail) {
+        fail.textContent = TEXTS.grid_prompt_copy_failed_text;
+        fail.classList.remove("hidden");
+      }
+    }));
+}
+
+/* swipe (kept simple and separate so the grid wiring stays idempotent) */
+let touchX = null;
+document.addEventListener("touchstart", (e) => {
+  const sec = document.getElementById("grid-section");
+  if (sec && e.target.closest && e.target.closest("#grid-section")) {
+    touchX = e.touches[0] ? e.touches[0].clientX : null;
+  }
+}, { passive: true });
+document.addEventListener("touchend", (e) => {
+  if (touchX == null || view !== "archive" || pageCount <= 1) { touchX = null; return; }
+  const endX = e.changedTouches[0] ? e.changedTouches[0].clientX : null;
+  const start = touchX; touchX = null;
+  if (endX == null) return;
+  const dx = endX - start;
+  if (dx <= -56) goToPage(page + 1);
+  else if (dx >= 56) goToPage(page - 1);
+}, { passive: true });
+
+/* ---------------- detail dialog ---------------- */
+function openDetail(i) {
+  const look = LOOKS[i];
+  dialogRoot.innerHTML = `
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="${lookNo(i)} の詳細">
+    <div class="dialog" id="dialog-panel">
+      <div class="dialog-head">
+        <p class="dialog-title">${esc(TEXTS.detail_look_label)} ${lookNo(i)}</p>
+        <button type="button" class="pill" id="dialog-close">${esc(TEXTS.detail_close_label)}</button>
+      </div>
+      <div class="dialog-imgwrap"><div class="dialog-imgframe">
+        <img src="${look.img}" alt="コーデ ${lookNo(i)} のイラスト" fetchpriority="high" decoding="async" />
+      </div></div>
+      <div class="dialog-prompt" id="dialog-prompt">${promptBlockHTML(look.prompt, true)}</div>
+    </div>
+  </div>`;
+  document.body.style.overflow = "hidden";
+  const close = () => { dialogRoot.innerHTML = ""; document.body.style.overflow = ""; document.removeEventListener("keydown", onKey); };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  document.getElementById("dialog-close").addEventListener("click", close);
+  document.getElementById("overlay").addEventListener("click", (e) => { if (e.target.id === "overlay") close(); });
+  wirePromptBlock(document.getElementById("dialog-prompt"), look.prompt);
+}
+
+/* ---------------- boot + background warmer ---------------- */
+renderCover();
+window.addEventListener("load", () => {
+  // Warm the display JPEGs in the background, in display order, a few at
+  // a time — the same trick the app uses so page turns feel instant.
+  const queue = LOOKS.map((l) => l.img);
+  let idx = 0;
+  const step = () => {
+    for (let n = 0; n < 4 && idx < queue.length; n++, idx++) {
+      const im = new Image();
+      im.src = queue[idx];
+    }
+    if (idx < queue.length) setTimeout(step, 350);
+  };
+  setTimeout(step, 600);
+});
+</script>
+</body>
+</html>
